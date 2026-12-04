@@ -29,26 +29,24 @@ main! = |_| {
 ## Return the product of the 3 most frequent ids.
 part1 : List(Id) -> U64
 part1 = |ids| {
-	top_3 = count_ids(ids) |> sort_ids_by_frequency |> select_last_3_ids
-	top_3.fold(1.U64, |product, Id.(n)| product * n)
+	most_frequent_3 = count_ids(ids) |> sort_ids_by_frequency |> select_3_most_frequent_ids
+	most_frequent_3.fold(1.U64, |product, Id.(n)| product * n)
 }
 
 ## Return the product of the 3 least frequent ids.
 part2 : List(Id) -> U64
 part2 = |ids| {
-	top_3 = count_ids(ids) |> sort_ids_by_frequency |> select_first_3_ids
-	top_3.fold(1.U64, |product, Id.(n)| product * n)
+	least_frequent_3 = count_ids(ids) |> sort_ids_by_frequency |> select_3_least_frequent_ids
+	least_frequent_3.fold(1.U64, |product, Id.(n)| product * n)
 }
 
-## Select 3 least frequent ids.
-select_last_3_ids : List((Id, Count)) -> List(Id)
-select_last_3_ids = |ids_by_frequency| {
+select_3_most_frequent_ids : List((Id, Count)) -> List(Id)
+select_3_most_frequent_ids = |ids_by_frequency| {
 	ids_by_frequency.map(|(id, _)| id).take_last(3)
 }
 
-## Select 3 most frequent ids.
-select_first_3_ids : List((Id, Count)) -> List(Id)
-select_first_3_ids = |ids_by_frequency| {
+select_3_least_frequent_ids : List((Id, Count)) -> List(Id)
+select_3_least_frequent_ids = |ids_by_frequency| {
 	ids_by_frequency.map(|(id, _)| id).take_first(3)
 }
 
