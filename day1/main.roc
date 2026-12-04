@@ -26,14 +26,14 @@ main! = |_| {
 	Ok({})
 }
 
-## Returns the product of the 3 most frequent ids.
+## Return the product of the 3 most frequent ids.
 part1 : List(Id) -> U64
 part1 = |ids| {
 	top_3 = count_ids(ids) |> sort_ids_by_frequency |> select_bottom_3_ids
 	top_3.fold(1.U64, |product, Id.(n)| product * n)
 }
 
-## Returns the product of the 3 least frequent ids.
+## Return the product of the 3 least frequent ids.
 part2 : List(Id) -> U64
 part2 = |ids| {
 	top_3 = count_ids(ids) |> sort_ids_by_frequency |> select_top_3_ids
@@ -52,7 +52,7 @@ select_top_3_ids = |ids_by_frequency| {
 	ids_by_frequency.map(|(id, _)| id).take_first(3)
 }
 
-## Counts the occurences of each unique id.
+## Count the occurences of each unique id.
 count_ids : List(Id) -> Dict(Id, Count)
 count_ids = |ids| ids.fold(
 	Dict.empty(),
