@@ -13,7 +13,7 @@ Id :: U64.{
 Count : U64
 
 main! = |_| {
-	ids = input.trim().split_on("\n") |> List.map_try(Id.from_str)?
+	ids = input.trim().split_on("\n").map_try(Id.from_str)?
 
 	p1_answer = part1(ids)
 	expect p1_answer == 39288496
@@ -65,5 +65,5 @@ count_ids = |ids| ids.fold(
 ## Sort ids from least frequent to most frequent.
 sort_ids_by_frequency : Dict(Id, Count) -> List((Id, Count))
 sort_ids_by_frequency = |counts| {
-	counts.to_list() |> List.sort_by(|(_, id_count)| id_count)
+	counts.to_list().sort_by(|(_, id_count)| id_count)
 }
