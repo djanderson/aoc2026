@@ -37,33 +37,33 @@ part1 = |program| {
 ## Given a program of waypoint instructions, determine which ordering would produce the largest distance.
 part2 : Iter(Cmd) -> Try(U64, [InvalidCommand])
 part2 = |program| {
-    var $current_waypoint = 'r'
+	var $current_waypoint = 'r'
 	var $distance_traveled = 0
 
-    var $counts = count_waypoints(program)
+	var $counts = count_waypoints(program)
 
-    while !$counts.is_empty() {
-        var $next_waypoint = $current_waypoint
-        var $farthest_distance = 0
+	while !$counts.is_empty() {
+		var $next_waypoint = $current_waypoint
+		var $farthest_distance = 0
 
-        for waypoint in $counts.keys() {
-            distance = waypoint_distance($current_waypoint, waypoint)?
-            if distance > $farthest_distance {
-                $farthest_distance = distance
-                $next_waypoint = waypoint
-            }
-        }
+		for waypoint in $counts.keys() {
+			distance = waypoint_distance($current_waypoint, waypoint)?
+			if distance > $farthest_distance {
+				$farthest_distance = distance
+				$next_waypoint = waypoint
+			}
+		}
 
-        # SAFETY: next_waypoint is a key set in the above loop.
-        count = $counts.get($next_waypoint) ?? crash "unreachable"
-        $counts = $counts.remove($next_waypoint)
+		# SAFETY: next_waypoint is a key set in the above loop.
+		count = $counts.get($next_waypoint) ?? crash "unreachable"
+		$counts = $counts.remove($next_waypoint)
 
-        # Travel to the next farthest waypoint and then 6 steps for each additional one of them.
-        $distance_traveled = $distance_traveled + $farthest_distance + 6 * (count - 1)
-        $current_waypoint = $next_waypoint
-    }
+		# Travel to the next farthest waypoint and then 6 steps for each additional one of them.
+		$distance_traveled = $distance_traveled + $farthest_distance + 6 * (count - 1)
+		$current_waypoint = $next_waypoint
+	}
 
-    Ok($distance_traveled)
+	Ok($distance_traveled)
 }
 
 waypoint_distance : Cmd, Cmd -> Try(U64, [InvalidCommand])
@@ -96,8 +96,11 @@ waypoint_position = |cmd| {
 ## Counts waypoints commands, but does not validate them.
 count_waypoints : Iter(Cmd) -> Dict(Cmd, U64)
 count_waypoints = |commands| {
-    commands.fold(Dict.empty(), |counts, cmd| {
-        count = counts.get(cmd) ?? 0.U64
-        counts.insert(cmd, count + 1)
-    })
+	commands.fold(
+		Dict.empty(),
+		|counts, cmd| {
+			count = counts.get(cmd) ?? 0.U64
+			counts.insert(cmd, count + 1)
+		},
+	)
 }
